@@ -1,0 +1,11 @@
+{
+  // Publicação na Cloudflare (Workers com arquivos estáticos).
+  // npm run deploy  → gera o build e publica em https://dm-extremo.<sua-conta>.workers.dev
+  "name": "dm-extremo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // App de uma página só: qualquer caminho desconhecido devolve o index.html
+    "not_found_handling": "single-page-application"
+  }
+}
