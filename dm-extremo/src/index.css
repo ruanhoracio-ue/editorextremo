@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss";
+
+/* Tema escuro por classe em <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens adaptados do Design System da Conversão Extrema
+ * (densidade de aplicação: raios e tipografia um degrau abaixo da landing).
+ */
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald: #10b981;
+
+  --text-heading-xl: 28px;
+  --text-heading-xl--line-height: 1.15;
+  --text-heading-xl--letter-spacing: -0.022em;
+  --text-heading-xl--font-weight: 600;
+  --text-heading-lg: 22px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -0.02em;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-md: 18px;
+  --text-heading-md--line-height: 1.3;
+  --text-heading-md--letter-spacing: -0.017em;
+  --text-heading-md--font-weight: 600;
+  --text-heading-sm: 15px;
+  --text-heading-sm--line-height: 1.35;
+  --text-heading-sm--letter-spacing: -0.013em;
+  --text-heading-sm--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 1.6;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 1.55;
+  --text-label: 13px;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-eyebrow: 11px;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-eyebrow--font-weight: 600;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tokens semânticos que trocam com o tema (canais RGB para permitir opacidade) */
+:root {
+  --canvas: 250 250 250;
+  --surface: 255 255 255;
+  --elevated: 245 245 245;
+  --ink: 23 23 23;
+  --body: 38 38 38;
+  --mute: 82 82 82;
+  --faint: 161 161 161;
+  --hairline: 236 236 236;
+  --hairline-strong: 212 212 212;
+  --inverse: 23 23 23;
+  --on-inverse: 255 255 255;
+  --emerald-soft: 209 250 229;
+  --emerald-deep: 4 120 87;
+  --warning-soft: 254 243 199;
+  --warning-deep: 180 83 9;
+  --danger-soft: 254 226 226;
+  --danger-deep: 185 28 28;
+  --info-soft: 219 234 254;
+  --info-deep: 29 78 216;
+  color-scheme: light;
+}
+.dark {
+  --canvas: 10 10 10;
+  --surface: 23 23 23;
+  --elevated: 38 38 38;
+  --ink: 250 250 250;
+  --body: 209 209 209;
+  --mute: 168 168 168;
+  --faint: 115 115 115;
+  --hairline: 38 38 38;
+  --hairline-strong: 64 64 64;
+  --inverse: 250 250 250;
+  --on-inverse: 10 10 10;
+  --emerald-soft: 16 185 129 / 0.16;
+  --emerald-deep: 52 211 153;
+  --warning-soft: 245 166 35 / 0.16;
+  --warning-deep: 251 191 36;
+  --danger-soft: 239 68 68 / 0.16;
+  --danger-deep: 248 113 113;
+  --info-soft: 59 130 246 / 0.16;
+  --info-deep: 96 165 250;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: rgb(var(--canvas));
+  --color-surface: rgb(var(--surface));
+  --color-elevated: rgb(var(--elevated));
+  --color-ink: rgb(var(--ink));
+  --color-body: rgb(var(--body));
+  --color-mute: rgb(var(--mute));
+  --color-faint: rgb(var(--faint));
+  --color-hairline: rgb(var(--hairline));
+  --color-hairline-strong: rgb(var(--hairline-strong));
+  --color-inverse: rgb(var(--inverse));
+  --color-on-inverse: rgb(var(--on-inverse));
+  --color-emerald-soft: rgb(var(--emerald-soft));
+  --color-emerald-deep: rgb(var(--emerald-deep));
+  --color-warning-soft: rgb(var(--warning-soft));
+  --color-warning-deep: rgb(var(--warning-deep));
+  --color-danger-soft: rgb(var(--danger-soft));
+  --color-danger-deep: rgb(var(--danger-deep));
+  --color-info-soft: rgb(var(--info-soft));
+  --color-info-deep: rgb(var(--info-deep));
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #10b981;
+  color: #fff;
+}
+
+.text-brand-gradient {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+/* Assinatura da marca: borda esmeralda giratória no CTA primário */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+.btn-shiny {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, #262626, #0a0a0a) padding-box,
+    conic-gradient(from var(--gradient-angle), transparent 0%, #10b981 12%, #34d399 20%, transparent 32%, transparent 100%)
+      border-box;
+  border: 1px solid transparent;
+  color: #fff;
+  animation: border-spin 2.5s linear infinite;
+}
+.btn-shiny:hover {
+  background:
+    linear-gradient(180deg, #303030, #111) padding-box,
+    conic-gradient(from var(--gradient-angle), transparent 0%, #10b981 12%, #34d399 20%, transparent 32%, transparent 100%)
+      border-box;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
