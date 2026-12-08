@@ -1,8 +1,14 @@
 {
   // Publicação na Cloudflare (Workers com arquivos estáticos).
-  // npm run deploy  → gera o build e publica em https://dm-extremo.<sua-conta>.workers.dev
+  // npm run deploy  → gera o build e publica em https://dm.conversaoextrema.com
   "name": "dm-extremo",
+  // Conta "Extremo" da Cloudflare, onde ficam os domínios
+  "account_id": "901c0fcf76c923b25df1d818a91389d5",
   "compatibility_date": "2026-12-01",
+  // Só no domínio próprio: o endereço *.workers.dev da conta fica desligado
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "dm.conversaoextrema.com", "zone_name": "conversaoextrema.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     // App de uma página só: qualquer caminho desconhecido devolve o index.html
